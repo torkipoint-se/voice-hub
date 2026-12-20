@@ -3,26 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Voice Hub — Demo</title>
-<style>
-  /* ডেমো পেজের নিজস্ব স্টাইল; ভয়েস হাব নিজের আলাদা Shadow DOM-এ থাকে, তাই এখানকার স্টাইল তাতে যায় না */
-  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f1f5f9; color: #0f172a; }
-  h1 { font-size: 20px; }
-</style>
+<title>Voice Hub</title>
 </head>
 <body>
 
-<h1>আমার অ্যাপ / সাইট</h1>
-<p>এই পেজের নিজস্ব কন্টেন্ট। ভয়েস হাব নিচের ডান কোণে 🎙️ বাটন হিসেবে যোগ হয়।</p>
-
-<!-- ===================== BEGIN VOICE HUB (এই ব্লকটি যেকোনো পেজে পেস্ট করুন) ===================== -->
 <script>
 /*!
- * Voice Hub v1.0 — যেকোনো ওয়েব পেজে যোগ করা যায় এমন ভয়েস চ্যানেল উইজেট।
- * - নিজস্ব Shadow DOM: CSS ও DOM কোনোটিই হোস্ট পেজে যায় না।
- * - গ্লোবাল মাত্র একটি নাম: window.VoiceHub (আগে থেকে থাকলে কিছু করে না)।
- * - PeerJS নিজস্ব কপিতে লোড হয় এবং হোস্ট পেজের window.Peer অক্ষত থাকে।
- * - শুধু ব্যবহারকারীর ক্লিকের পরে মাইক্রোফোন চায়; কোনো পেজ-ইভেন্ট আটকায় না।
+ * Voice Hub v1.0 — ওয়েব পেজে যোগ করা যায় এমন ভয়েস চ্যানেল উইজেট (original)।
+ * ব্যবহার: একটি script ট্যাগে src দিয়ে এই ফাইল লোড করুন, তারপর VoiceHub.init({...}) কল করুন
  */
 (function () {
   "use strict";
@@ -390,20 +378,12 @@
   window.VoiceHub = { init: init, version: "1.0" };
 })();
 </script>
-<!-- ===================== END VOICE HUB ===================== -->
 
 <script>
-  // ডেমো: এই ব্লকটি বাদ দিয়ে শুধু উপরের ব্লকটি আপনার সাইটে পেস্ট করলেই হবে।
-  // একটি উদাহরণ: নাম ও প্রিফিক্স নিজের মতো দিন।
-  var hub = VoiceHub.init({
-    channels: [
-      { id: 1, name: "BG-T" }, { id: 2, name: "BG-K" }, { id: 3, name: "MBIL" },
-      { id: 4, name: "SC" }, { id: 5, name: "NAB" }, { id: 6, name: "BS" }
-    ],
+  VoiceHub.init({
     prefix: "vh-x7k-ch-",
     position: "right",
-    keepAwake: true,
-    onEvent: function (e) { /* উদাহরণ: console.log(e) */ }
+    keepAwake: true
   });
 </script>
 </body>
